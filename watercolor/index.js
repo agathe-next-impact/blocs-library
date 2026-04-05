@@ -119,7 +119,9 @@
 		);
 	}
 
-	function Save() { return null; }
+	function Save() {
+		return el( 'div', useBlockProps.save(), el( InnerBlocks.Content ) );
+	}
 
 	registerBlockType( 'studio/watercolor-bg', { edit: Edit, save: Save } );
 } )();
