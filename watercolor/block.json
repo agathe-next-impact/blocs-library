@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "studio/watercolor-bg",
+	"version": "1.3.0",
+	"title": "Fond aquarelle",
+	"category": "design",
+	"icon": "art",
+	"description": "Fond aquarelle animé — les coups de pinceau apparaissent progressivement comme peints à la main.",
+	"keywords": [ "aquarelle", "watercolor", "peinture", "fond", "background", "brush" ],
+	"supports": {
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"color": { "background": true },
+		"spacing": { "padding": true, "margin": true },
+		"dimensions": { "minHeight": true },
+		"html": false
+	},
+	"attributes": {
+		"brushSpeed": {
+			"type": "number",
+			"default": 2.5
+		},
+		"opacity": {
+			"type": "number",
+			"default": 100
+		},
+		"replayButton": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"editorStyle": "file:./editor.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

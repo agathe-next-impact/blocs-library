@@ -1,0 +1,15 @@
+/* ==========================================================================
+   Bloc : Typewriter animé — Styles éditeur uniquement
+   ========================================================================== */
+
+.wp-block-studio-typewriter {
+	outline: 1px dashed rgba( 0, 0, 0, .15 );
+	outline-offset: -1px;
+	padding: 20px 12px;
+	min-height: 60px;
+}
+
+.wp-block-studio-typewriter:hover,
+.wp-block-studio-typewriter.is-selected {
+	outline-color: rgba( 0, 0, 0, .35 );
+}

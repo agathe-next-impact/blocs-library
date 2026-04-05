@@ -1,0 +1,13 @@
+/* Fond aquarelle — Styles éditeur uniquement */
+.wp-block-studio-watercolor-bg {
+	outline: 1px dashed rgba( 0, 0, 0, .12 );
+	outline-offset: -1px;
+}
+.wp-block-studio-watercolor-bg:hover,
+.wp-block-studio-watercolor-bg.is-selected {
+	outline-color: rgba( 0, 0, 0, .3 );
+}
+.wp-block-studio-watercolor-bg .wc-content {
+	padding: 40px 24px;
+	min-height: 200px;
+}

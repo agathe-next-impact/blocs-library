@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Bloc : Typewriter animé — Styles front & éditeur
+   ========================================================================== */
+
+/* ---- Container ---- */
+.wp-block-studio-typewriter {
+	display: block;
+	line-height: 1.2;
+	min-height: 1.2em;
+	word-break: break-word;
+}
+
+/* ---- Zone de texte ---- */
+.abt-text {
+	display: inline;
+	white-space: pre-wrap;
+}
+
+/* ---- Caractères individuels (fondu) ---- */
+/* Chaque caractère est un <span> dont l'opacité est pilotée par JS.
+   Le transition est défini inline par view.js pour adapter
+   la durée en entrée (ease-out) et en sortie (ease-in). */
+.abt-char {
+	display: inline;
+	opacity: 0;
+}
+
+/* ---- Curseur clignotant ---- */
+/* Le rythme (0.72s) est calé sur la durée d'animation des blobs
+   pour créer une cohérence visuelle entre les deux blocs. */
+.abt-cursor {
+	display: inline-block;
+	margin-left: 2px;
+	font-weight: 300;
+	animation: abt-blink 0.72s step-end infinite;
+}
+
+@keyframes abt-blink {
+	0%, 100% { opacity: 1; }
+	50%      { opacity: 0; }
+}
+
+/* ---- Apparition du conteneur — fade in synchronisé ---- */
+/* Le bloc apparaît avec le même ease-out que les blobs. */
+.wp-block-studio-typewriter {
+	animation: abt-fadein 0.72s ease-out both;
+}
+
+@keyframes abt-fadein {
+	from { opacity: 0; }
+	to   { opacity: 1; }
+}

@@ -1,0 +1,58 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "studio/animated-bg",
+	"version": "1.1.0",
+	"title": "Section fond animé",
+	"category": "design",
+	"icon": "art",
+	"description": "Section avec arrière-plan SVG animé (taches de peinture). Placez n'importe quel contenu par-dessus.",
+	"keywords": [ "animation", "svg", "background", "peinture", "taches", "fond" ],
+	"supports": {
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"padding": true,
+			"margin": true
+		},
+		"dimensions": {
+			"minHeight": true
+		},
+		"html": false
+	},
+	"attributes": {
+		"svgOpacity": {
+			"type": "number",
+			"default": 100
+		},
+		"svgScale": {
+			"type": "number",
+			"default": 100
+		},
+		"animationSpeed": {
+			"type": "string",
+			"default": "normal"
+		},
+		"animationDirection": {
+			"type": "string",
+			"default": "center"
+		},
+		"blobPosition": {
+			"type": "string",
+			"default": "center"
+		},
+		"replayButton": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"editorStyle": "file:./editor.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

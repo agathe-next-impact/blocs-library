@@ -1,0 +1,45 @@
+<svg id="abb-paint-svg" width="100%" height="100%" viewBox="0 0 680 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+<defs>
+<path id="abb-pA" d="M88,5C96,-25,72,-68,30,-62C-10,-56,-18,-78,-62,-56C-95,-34,-88,5,-85,30C-82,55,-70,80,-40,85C-10,90,15,70,45,80C75,90,80,35,88,5Z"/>
+<path id="abb-pB" d="M50,5C58,-30,42,-75,10,-86C-22,-97,-55,-70,-60,-40C-65,-10,-80,10,-70,42C-60,74,-36,96,-6,95C24,94,48,72,56,48C62,24,42,40,50,5Z"/>
+<path id="abb-pC" d="M65,0C78,-35,58,-70,20,-66C-8,-62,8,-36,-14,-50C-36,-64,-70,-56,-78,-26C-86,4,-74,38,-52,54C-30,70,-6,58,14,74C34,90,58,74,68,48C74,22,52,35,65,0Z"/>
+<path id="abb-pD" d="M60,14C76,-16,60,-52,30,-58C0,-64,-16,-48,-40,-52C-64,-56,-82,-40,-86,-14C-90,12,-78,38,-58,54C-38,70,-12,64,14,74C40,84,60,64,68,38C72,20,44,44,60,14Z"/>
+<path id="abb-pE" d="M80,20C88,-12,68,-46,42,-60C16,-74,-14,-70,-30,-50C-46,-30,-38,-2,-54,18C-70,38,-86,54,-70,72C-54,90,-16,88,14,78C44,68,68,82,82,60C92,38,72,52,80,20Z"/>
+<path id="abb-pF" d="M54,8C60,-22,44,-52,20,-56C-6,-60,-26,-50,-48,-30C-70,-10,-66,18,-60,38C-54,58,-32,72,-6,70C20,68,38,58,52,40C60,24,48,38,54,8Z"/>
+<path id="abb-pG" d="M84,8C94,-16,74,-42,44,-44C14,-46,-8,-36,-34,-44C-60,-52,-90,-40,-94,-16C-98,8,-84,30,-58,38C-32,46,-6,32,20,40C46,48,70,42,82,22C88,10,74,32,84,8Z"/>
+<path id="abb-pH" d="M64,2C80,-26,64,-62,34,-66C4,-70,-6,-50,-28,-56C-50,-62,-74,-50,-82,-26C-90,-2,-78,24,-68,44C-58,64,-28,78,2,74C32,70,54,82,72,62C82,50,48,30,64,2Z"/>
+</defs>
+
+<g class="abb-b" style="animation-delay:0.15s"><use href="#abb-pG" fill="#269E89" fill-opacity=".92" transform="translate(14,310) rotate(8) scale(0.47,0.41)"/></g>
+<g class="abb-b" style="animation-delay:0.3s"><use href="#abb-pC" fill="#FF2B66" fill-opacity=".9" transform="translate(28,132) rotate(-12) scale(0.60,0.52)"/></g>
+<g class="abb-b" style="animation-delay:0.45s"><use href="#abb-pA" fill="#FF4A33" fill-opacity="1" transform="translate(48,62) rotate(5) scale(0.91,0.76)"/></g>
+<g class="abb-b" style="animation-delay:0.6s"><use href="#abb-pE" fill="#269E89" fill-opacity=".88" transform="translate(52,208) rotate(-22) scale(0.71,0.60)"/></g>
+<g class="abb-b" style="animation-delay:0.75s"><use href="#abb-pB" fill="#12C896" fill-opacity=".94" transform="translate(55,362) rotate(7) scale(0.82,0.69)"/></g>
+<g class="abb-b" style="animation-delay:0.9s"><use href="#abb-pD" fill="#DE0F82" fill-opacity=".92" transform="translate(78,282) rotate(-6) scale(0.76,0.64)"/></g>
+<g class="abb-b" style="animation-delay:1.05s"><use href="#abb-pF" fill="#FF4A33" fill-opacity=".9" transform="translate(85,405) rotate(-18) scale(0.53,0.47)"/></g>
+<g class="abb-b" style="animation-delay:1.2s"><use href="#abb-pH" fill="#DE0F82" fill-opacity=".88" transform="translate(92,102) rotate(18) scale(0.67,0.56)"/></g>
+<g class="abb-b" style="animation-delay:1.35s"><use href="#abb-pC" fill="#12C896" fill-opacity=".95" transform="translate(102,48) rotate(22) scale(0.58,0.44)"/></g>
+<g class="abb-b" style="animation-delay:1.5s"><use href="#abb-pA" fill="#FF2B66" fill-opacity=".9" transform="translate(112,180) rotate(12) scale(0.60,0.51)"/></g>
+<g class="abb-b" style="animation-delay:1.65s"><use href="#abb-pG" fill="#FF7E9E" fill-opacity=".88" transform="translate(130,335) rotate(-22) scale(0.71,0.60)"/></g>
+<g class="abb-b" style="animation-delay:1.8s"><use href="#abb-pE" fill="#FF7E9E" fill-opacity=".9" transform="translate(142,248) rotate(22) scale(0.60,0.52)"/></g>
+<g class="abb-b" style="animation-delay:1.95s"><use href="#abb-pB" fill="#6076A2" fill-opacity=".88" transform="translate(147,80) rotate(32) scale(0.49,0.58)"/></g>
+<g class="abb-b" style="animation-delay:2.1s"><use href="#abb-pD" fill="#12C896" fill-opacity=".92" transform="translate(158,390) rotate(-12) scale(0.60,0.52)"/></g>
+<g class="abb-b" style="animation-delay:2.25s"><use href="#abb-pH" fill="#12C896" fill-opacity=".94" transform="translate(168,162) rotate(28) scale(0.64,0.56)"/></g>
+<g class="abb-b" style="animation-delay:2.4s"><use href="#abb-pF" fill="#FF4A33" fill-opacity=".9" transform="translate(182,102) rotate(-18) scale(0.53,0.47)"/></g>
+<g class="abb-b" style="animation-delay:2.55s"><use href="#abb-pA" fill="#FF4A33" fill-opacity=".88" transform="translate(198,295) rotate(18) scale(0.62,0.53)"/></g>
+<g class="abb-b" style="animation-delay:2.7s"><use href="#abb-pC" fill="#269E89" fill-opacity=".92" transform="translate(208,198) rotate(-12) scale(0.56,0.49)"/></g>
+<g class="abb-b" style="animation-delay:2.85s"><use href="#abb-pG" fill="#269E89" fill-opacity=".9" transform="translate(218,375) rotate(12) scale(0.66,0.56)"/></g>
+<g class="abb-b" style="animation-delay:3.0s"><use href="#abb-pE" fill="#FF7E9E" fill-opacity=".88" transform="translate(250,425) rotate(22) scale(0.50,0.43)"/></g>
+<g class="abb-b" style="animation-delay:3.15s"><use href="#abb-pB" fill="#DE0F82" fill-opacity=".9" transform="translate(252,232) rotate(-6) scale(0.54,0.48)"/></g>
+<g class="abb-b" style="animation-delay:3.3s"><use href="#abb-pD" fill="#FF2B66" fill-opacity=".88" transform="translate(262,158) rotate(32) scale(0.51,0.44)"/></g>
+<g class="abb-b" style="animation-delay:3.45s"><use href="#abb-pF" fill="#FF7E9E" fill-opacity=".9" transform="translate(286,320) rotate(-18) scale(0.60,0.51)"/></g>
+<g class="abb-b" style="animation-delay:3.6s"><use href="#abb-pA" fill="#DE0F82" fill-opacity=".88" transform="translate(292,404) rotate(-12) scale(0.57,0.49)"/></g>
+<g class="abb-b" style="animation-delay:3.75s"><use href="#abb-pC" fill="#DE0F82" fill-opacity=".9" transform="translate(312,430) rotate(6) scale(0.42,0.37)"/></g>
+<g class="abb-b" style="animation-delay:3.9s"><use href="#abb-pH" fill="#FF4A33" fill-opacity=".88" transform="translate(322,260) rotate(22) scale(0.53,0.47)"/></g>
+<g class="abb-b" style="animation-delay:4.05s"><use href="#abb-pG" fill="#12C896" fill-opacity=".92" transform="translate(354,350) rotate(6) scale(0.50,0.43)"/></g>
+<g class="abb-b" style="animation-delay:4.2s"><use href="#abb-pE" fill="#FF7E9E" fill-opacity=".88" transform="translate(375,300) rotate(-22) scale(0.48,0.41)"/></g>
+<g class="abb-b" style="animation-delay:4.35s"><use href="#abb-pB" fill="#FF7865" fill-opacity=".9" transform="translate(390,388) rotate(18) scale(0.53,0.47)"/></g>
+<g class="abb-b" style="animation-delay:4.5s"><use href="#abb-pD" fill="#12C896" fill-opacity=".88" transform="translate(426,352) rotate(-6) scale(0.44,0.39)"/></g>
+<g class="abb-b" style="animation-delay:4.65s"><use href="#abb-pF" fill="#FF7E9E" fill-opacity=".9" transform="translate(442,372) rotate(18) scale(0.38,0.33)"/></g>
+<g class="abb-b" style="animation-delay:4.8s"><use href="#abb-pA" fill="#269E89" fill-opacity=".88" transform="translate(468,408) rotate(-22) scale(0.33,0.29)"/></g>
+</svg>

@@ -1,0 +1,75 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "studio/typewriter",
+	"version": "1.2.0",
+	"title": "Typewriter animé",
+	"category": "design",
+	"icon": "editor-textcolor",
+	"description": "Effet machine à écrire avec plusieurs phrases en boucle — synchronisable avec le bloc fond animé.",
+	"keywords": [ "typewriter", "texte", "animation", "machine", "écrire", "typing" ],
+	"supports": {
+		"align": [ "left", "center", "right", "wide", "full" ],
+		"anchor": true,
+		"spacing": {
+			"padding": true,
+			"margin": true
+		},
+		"html": false
+	},
+	"attributes": {
+		"phrases": {
+			"type": "array",
+			"default": [ "Bienvenue", "Découvrez notre univers", "Créons ensemble" ]
+		},
+		"fontSize": {
+			"type": "string",
+			"default": "clamp(2rem, 5vw, 4rem)"
+		},
+		"fontFamily": {
+			"type": "string",
+			"default": "inherit"
+		},
+		"fontWeight": {
+			"type": "string",
+			"default": "700"
+		},
+		"textColor": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"textAlign": {
+			"type": "string",
+			"default": "center"
+		},
+		"typingSpeed": {
+			"type": "number",
+			"default": 80
+		},
+		"deletingSpeed": {
+			"type": "number",
+			"default": 40
+		},
+		"pauseBetween": {
+			"type": "number",
+			"default": 1500
+		},
+		"startDelay": {
+			"type": "number",
+			"default": 1000
+		},
+		"loop": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCursor": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"editorStyle": "file:./editor.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

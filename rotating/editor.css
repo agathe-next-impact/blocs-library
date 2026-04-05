@@ -1,0 +1,15 @@
+/* ==========================================================================
+   Bloc : Texte rotatif — Styles éditeur uniquement
+   ========================================================================== */
+
+.wp-block-studio-rotating-text {
+	outline: 1px dashed rgba( 0, 0, 0, .15 );
+	outline-offset: -1px;
+	padding: 20px 12px;
+	min-height: 60px;
+}
+
+.wp-block-studio-rotating-text:hover,
+.wp-block-studio-rotating-text.is-selected {
+	outline-color: rgba( 0, 0, 0, .35 );
+}

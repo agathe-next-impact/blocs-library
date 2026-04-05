@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Bloc : Texte rotatif — Styles front & éditeur
+   ========================================================================== */
+
+/* ---- Container ---- */
+.wp-block-studio-rotating-text {
+	display: block;
+	line-height: 1.2;
+	min-height: 1.2em;
+	overflow: hidden;
+}
+
+/* ---- Scène : les deux phrases sont empilées ---- */
+.abr-stage {
+	display: inline-grid;
+	vertical-align: baseline;
+}
+
+.abr-stage > .abr-phrase {
+	grid-area: 1 / 1;
+	display: block;
+	opacity: 0;
+	transform: translateY(0);
+	will-change: opacity, transform;
+	white-space: pre-wrap;
+}
+
+.abr-stage > .abr-visible {
+	opacity: 1;
+}
+
+/* ==================================================================
+   Effets — les classes sont togglées par view.js :
+     .abr-enter  = phrase entrante (apparaît)
+     .abr-exit   = phrase sortante (disparaît)
+   La durée de transition est définie inline via JS (--abr-duration).
+   ================================================================== */
+
+/* ---- Slide Up ---- */
+.abr-effect-slide-up .abr-enter {
+	animation: abr-slideUpIn var(--abr-duration, 600ms) ease-out forwards;
+}
+.abr-effect-slide-up .abr-exit {
+	animation: abr-slideUpOut var(--abr-duration, 600ms) ease-in forwards;
+}
+
+@keyframes abr-slideUpIn {
+	from { opacity: 0; transform: translateY(100%); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes abr-slideUpOut {
+	from { opacity: 1; transform: translateY(0); }
+	to   { opacity: 0; transform: translateY(-100%); }
+}
+
+/* ---- Slide Down ---- */
+.abr-effect-slide-down .abr-enter {
+	animation: abr-slideDownIn var(--abr-duration, 600ms) ease-out forwards;
+}
+.abr-effect-slide-down .abr-exit {
+	animation: abr-slideDownOut var(--abr-duration, 600ms) ease-in forwards;
+}
+
+@keyframes abr-slideDownIn {
+	from { opacity: 0; transform: translateY(-100%); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes abr-slideDownOut {
+	from { opacity: 1; transform: translateY(0); }
+	to   { opacity: 0; transform: translateY(100%); }
+}
+
+/* ---- Fade ---- */
+.abr-effect-fade .abr-enter {
+	animation: abr-fadeIn var(--abr-duration, 600ms) ease-out forwards;
+}
+.abr-effect-fade .abr-exit {
+	animation: abr-fadeOut var(--abr-duration, 600ms) ease-in forwards;
+}
+
+@keyframes abr-fadeIn {
+	from { opacity: 0; }
+	to   { opacity: 1; }
+}
+@keyframes abr-fadeOut {
+	from { opacity: 1; }
+	to   { opacity: 0; }
+}
+
+/* ---- Flip ---- */
+.abr-effect-flip .abr-stage {
+	perspective: 600px;
+}
+.abr-effect-flip .abr-enter {
+	animation: abr-flipIn var(--abr-duration, 600ms) ease-out forwards;
+}
+.abr-effect-flip .abr-exit {
+	animation: abr-flipOut var(--abr-duration, 600ms) ease-in forwards;
+}
+
+@keyframes abr-flipIn {
+	from { opacity: 0; transform: rotateX(90deg); }
+	to   { opacity: 1; transform: rotateX(0); }
+}
+@keyframes abr-flipOut {
+	from { opacity: 1; transform: rotateX(0); }
+	to   { opacity: 0; transform: rotateX(-90deg); }
+}
+
+/* ---- Zoom ---- */
+.abr-effect-zoom .abr-enter {
+	animation: abr-zoomIn var(--abr-duration, 600ms) ease-out forwards;
+}
+.abr-effect-zoom .abr-exit {
+	animation: abr-zoomOut var(--abr-duration, 600ms) ease-in forwards;
+}
+
+@keyframes abr-zoomIn {
+	from { opacity: 0; transform: scale(0.3); }
+	to   { opacity: 1; transform: scale(1); }
+}
+@keyframes abr-zoomOut {
+	from { opacity: 1; transform: scale(1); }
+	to   { opacity: 0; transform: scale(1.8); }
+}
+
+/* ---- Curseur (partagé avec typewriter) ---- */
+.wp-block-studio-rotating-text .abt-cursor {
+	display: inline-block;
+	margin-left: 2px;
+	font-weight: 300;
+	animation: abt-blink 0.72s step-end infinite;
+}
+
+/* ---- Apparition du conteneur ---- */
+.wp-block-studio-rotating-text {
+	animation: abr-containerIn 0.72s ease-out both;
+}
+
+@keyframes abr-containerIn {
+	from { opacity: 0; }
+	to   { opacity: 1; }
+}
