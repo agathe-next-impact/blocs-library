@@ -33,11 +33,26 @@ function evp_render_meta_box( $post ) {
 	$time     = get_post_meta( $post->ID, '_evp_event_time', true );
 	$location = get_post_meta( $post->ID, '_evp_event_location', true );
 	$address  = get_post_meta( $post->ID, '_evp_event_address', true );
-	$price    = get_post_meta( $post->ID, '_evp_event_price', true );
 	$capacity = get_post_meta( $post->ID, '_evp_event_capacity', true );
 	$form_src = get_post_meta( $post->ID, '_evp_event_form_source', true );
 	$form_id  = get_post_meta( $post->ID, '_evp_event_form_id', true );
 	$form_sc  = get_post_meta( $post->ID, '_evp_event_form_shortcode', true );
+
+	// Tarifs : 3 niveaux (label + montant).
+	$legacy_price = get_post_meta( $post->ID, '_evp_event_price', true );
+
+	$tier_1_label  = get_post_meta( $post->ID, '_evp_event_tier_1_label', true );
+	$tier_1_amount = get_post_meta( $post->ID, '_evp_event_tier_1_amount', true );
+	$tier_2_label  = get_post_meta( $post->ID, '_evp_event_tier_2_label', true );
+	$tier_2_amount = get_post_meta( $post->ID, '_evp_event_tier_2_amount', true );
+	$tier_3_label  = get_post_meta( $post->ID, '_evp_event_tier_3_label', true );
+	$tier_3_amount = get_post_meta( $post->ID, '_evp_event_tier_3_amount', true );
+
+	// Migration douce : si aucun tarif défini, on pré-remplit le tier 1 depuis l'ancien champ.
+	if ( '' === $tier_1_label && '' === $tier_1_amount && '' !== (string) $legacy_price ) {
+		$tier_1_label  = __( 'Plein tarif', 'events-plugin' );
+		$tier_1_amount = $legacy_price;
+	}
 
 	if ( ! $form_src ) {
 		$form_src = 'auto';
@@ -76,14 +91,51 @@ function evp_render_meta_box( $post ) {
 			</p>
 		</div>
 
-		<h3><?php esc_html_e( 'Tarif & capacité', 'events-plugin' ); ?></h3>
-		<div class="evp-row">
-			<p class="evp-field">
-				<label for="evp_event_price"><strong><?php esc_html_e( 'Prix (€)', 'events-plugin' ); ?></strong></label>
-				<input type="number" step="0.01" min="0" id="evp_event_price" name="evp_event_price" value="<?php echo esc_attr( $price ); ?>" placeholder="0.00" />
-				<small><?php esc_html_e( 'Laisser vide ou 0 pour un événement gratuit.', 'events-plugin' ); ?></small>
-			</p>
+		<h3><?php esc_html_e( 'Tarifs', 'events-plugin' ); ?></h3>
+		<p class="description">
+			<?php esc_html_e( 'Jusqu\'à 3 niveaux de tarif selon le profil (ex. Plein tarif, Tarif réduit, Étudiant). Seul le premier est requis. Laisser vide ou mettre 0 pour un événement gratuit.', 'events-plugin' ); ?>
+		</p>
 
+		<div class="evp-tiers">
+			<div class="evp-tier">
+				<span class="evp-tier__num">1</span>
+				<p class="evp-field">
+					<label for="evp_event_tier_1_label"><?php esc_html_e( 'Libellé', 'events-plugin' ); ?></label>
+					<input type="text" id="evp_event_tier_1_label" name="evp_event_tier_1_label" value="<?php echo esc_attr( $tier_1_label ); ?>" placeholder="<?php esc_attr_e( 'Plein tarif', 'events-plugin' ); ?>" />
+				</p>
+				<p class="evp-field evp-field--amount">
+					<label for="evp_event_tier_1_amount"><?php esc_html_e( 'Montant (€)', 'events-plugin' ); ?></label>
+					<input type="number" step="0.01" min="0" id="evp_event_tier_1_amount" name="evp_event_tier_1_amount" value="<?php echo esc_attr( $tier_1_amount ); ?>" placeholder="0.00" />
+				</p>
+			</div>
+
+			<div class="evp-tier">
+				<span class="evp-tier__num">2</span>
+				<p class="evp-field">
+					<label for="evp_event_tier_2_label"><?php esc_html_e( 'Libellé (optionnel)', 'events-plugin' ); ?></label>
+					<input type="text" id="evp_event_tier_2_label" name="evp_event_tier_2_label" value="<?php echo esc_attr( $tier_2_label ); ?>" placeholder="<?php esc_attr_e( 'Tarif réduit', 'events-plugin' ); ?>" />
+				</p>
+				<p class="evp-field evp-field--amount">
+					<label for="evp_event_tier_2_amount"><?php esc_html_e( 'Montant (€)', 'events-plugin' ); ?></label>
+					<input type="number" step="0.01" min="0" id="evp_event_tier_2_amount" name="evp_event_tier_2_amount" value="<?php echo esc_attr( $tier_2_amount ); ?>" placeholder="0.00" />
+				</p>
+			</div>
+
+			<div class="evp-tier">
+				<span class="evp-tier__num">3</span>
+				<p class="evp-field">
+					<label for="evp_event_tier_3_label"><?php esc_html_e( 'Libellé (optionnel)', 'events-plugin' ); ?></label>
+					<input type="text" id="evp_event_tier_3_label" name="evp_event_tier_3_label" value="<?php echo esc_attr( $tier_3_label ); ?>" placeholder="<?php esc_attr_e( 'Étudiant / -18 ans', 'events-plugin' ); ?>" />
+				</p>
+				<p class="evp-field evp-field--amount">
+					<label for="evp_event_tier_3_amount"><?php esc_html_e( 'Montant (€)', 'events-plugin' ); ?></label>
+					<input type="number" step="0.01" min="0" id="evp_event_tier_3_amount" name="evp_event_tier_3_amount" value="<?php echo esc_attr( $tier_3_amount ); ?>" placeholder="0.00" />
+				</p>
+			</div>
+		</div>
+
+		<h3><?php esc_html_e( 'Capacité', 'events-plugin' ); ?></h3>
+		<div class="evp-row">
 			<p class="evp-field">
 				<label for="evp_event_capacity"><strong><?php esc_html_e( 'Nombre de places', 'events-plugin' ); ?></strong></label>
 				<input type="number" min="0" step="1" id="evp_event_capacity" name="evp_event_capacity" value="<?php echo esc_attr( $capacity ); ?>" placeholder="<?php esc_attr_e( 'Illimité', 'events-plugin' ); ?>" />
@@ -122,6 +174,29 @@ function evp_render_meta_box( $post ) {
 		</p>
 
 		<?php
+		// Aide Forminator : suggérer la configuration du champ radio tarifs.
+		$tiers_preview = evp_get_event_tiers( $post->ID );
+		if ( count( $tiers_preview ) > 1 ) :
+			?>
+			<div class="evp-forminator-hint">
+				<p><strong><?php esc_html_e( 'Plusieurs tarifs définis — configuration Forminator recommandée', 'events-plugin' ); ?></strong></p>
+				<p><?php esc_html_e( 'Dans votre formulaire Forminator, ajoutez un champ « Radio » nommé « Type de tarif » avec ces options (Label → Valeur) :', 'events-plugin' ); ?></p>
+				<ul>
+					<?php foreach ( $tiers_preview as $t ) : ?>
+						<li>
+							<code><?php echo esc_html( $t['label'] . ' — ' . number_format( (float) $t['amount'], 2, '.', '' ) . ' €' ); ?></code>
+							<?php esc_html_e( ' → valeur :', 'events-plugin' ); ?>
+							<code><?php echo esc_html( number_format( (float) $t['amount'], 2, '.', '' ) ); ?></code>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+				<p>
+					<?php esc_html_e( 'Puis ajoutez un champ « Calculations » dont la formule pointe vers ce radio, et utilisez son résultat comme « Amount » du champ Stripe.', 'events-plugin' ); ?>
+				</p>
+			</div>
+			<?php
+		endif;
+
 		// Détection installations actives.
 		$detected = [];
 		if ( class_exists( 'Forminator' ) || defined( 'FORMINATOR_VERSION' ) ) {
@@ -175,7 +250,12 @@ function evp_save_meta( $post_id ) {
 		'_evp_event_time'          => 'evp_event_time',
 		'_evp_event_location'      => 'evp_event_location',
 		'_evp_event_address'       => 'evp_event_address',
-		'_evp_event_price'         => 'evp_event_price',
+		'_evp_event_tier_1_label'  => 'evp_event_tier_1_label',
+		'_evp_event_tier_1_amount' => 'evp_event_tier_1_amount',
+		'_evp_event_tier_2_label'  => 'evp_event_tier_2_label',
+		'_evp_event_tier_2_amount' => 'evp_event_tier_2_amount',
+		'_evp_event_tier_3_label'  => 'evp_event_tier_3_label',
+		'_evp_event_tier_3_amount' => 'evp_event_tier_3_amount',
 		'_evp_event_capacity'      => 'evp_event_capacity',
 		'_evp_event_form_source'   => 'evp_event_form_source',
 		'_evp_event_form_id'       => 'evp_event_form_id',
@@ -194,7 +274,9 @@ function evp_save_meta( $post_id ) {
 				$value = wp_kses_post( $value );
 				break;
 
-			case '_evp_event_price':
+			case '_evp_event_tier_1_amount':
+			case '_evp_event_tier_2_amount':
+			case '_evp_event_tier_3_amount':
 				$value = ( '' === $value ) ? '' : (string) floatval( $value );
 				break;
 

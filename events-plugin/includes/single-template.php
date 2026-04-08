@@ -99,18 +99,125 @@ function evp_format_event_date( $post_id ) {
 }
 
 /**
- * Helper formaté : prix de l'événement (« Gratuit » ou montant).
+ * Renvoie les tarifs d'un événement (jusqu'à 3 niveaux).
+ *
+ * Un tarif n'est inclus que si son montant est défini (vide = ignoré).
+ * Un label vide est remplacé par un libellé par défaut.
+ *
+ * Rétro-compatibilité : si aucun tarif structuré n'est défini mais que
+ * l'ancien champ `_evp_event_price` existe, il est renvoyé en tier 1.
+ *
+ * @param int $post_id ID de l'événement.
+ * @return array<int, array{label:string, amount:float}>
+ */
+function evp_get_event_tiers( $post_id ) {
+	$defaults = [
+		1 => __( 'Plein tarif', 'events-plugin' ),
+		2 => __( 'Tarif réduit', 'events-plugin' ),
+		3 => __( 'Tarif 3', 'events-plugin' ),
+	];
+
+	$tiers = [];
+	for ( $i = 1; $i <= 3; $i++ ) {
+		$amount = get_post_meta( $post_id, '_evp_event_tier_' . $i . '_amount', true );
+		if ( '' === $amount || null === $amount ) {
+			continue;
+		}
+		$label = get_post_meta( $post_id, '_evp_event_tier_' . $i . '_label', true );
+		if ( '' === $label ) {
+			$label = $defaults[ $i ];
+		}
+		$tiers[] = [
+			'label'  => $label,
+			'amount' => (float) $amount,
+		];
+	}
+
+	// Rétro-compatibilité avec l'ancien champ unique.
+	if ( empty( $tiers ) ) {
+		$legacy = get_post_meta( $post_id, '_evp_event_price', true );
+		if ( '' !== $legacy && null !== $legacy ) {
+			$tiers[] = [
+				'label'  => __( 'Plein tarif', 'events-plugin' ),
+				'amount' => (float) $legacy,
+			];
+		}
+	}
+
+	return $tiers;
+}
+
+/**
+ * Helper formaté : renvoie un montant unique formaté (ou « Gratuit »).
+ *
+ * @param float $amount Montant brut.
+ * @return string
+ */
+function evp_format_amount( $amount ) {
+	if ( 0.0 === (float) $amount ) {
+		return __( 'Gratuit', 'events-plugin' );
+	}
+	return number_format_i18n( (float) $amount, 2 ) . ' €';
+}
+
+/**
+ * Helper formaté : prix de l'événement.
+ *
+ * - Aucun tarif : chaîne vide
+ * - 1 tarif     : montant seul (ou « Gratuit »)
+ * - Plusieurs   : montant du 1er tarif (valeur min) — utile pour un label court
  *
  * @param int $post_id ID de l'événement.
  * @return string
  */
 function evp_format_event_price( $post_id ) {
-	$price = get_post_meta( $post_id, '_evp_event_price', true );
-	if ( '' === $price || null === $price ) {
+	$tiers = evp_get_event_tiers( $post_id );
+	if ( empty( $tiers ) ) {
 		return '';
 	}
-	if ( 0.0 === (float) $price ) {
-		return __( 'Gratuit', 'events-plugin' );
+	if ( 1 === count( $tiers ) ) {
+		return evp_format_amount( $tiers[0]['amount'] );
 	}
-	return number_format_i18n( (float) $price, 2 ) . ' €';
+	$min = min( array_column( $tiers, 'amount' ) );
+	return evp_format_amount( $min );
+}
+
+/**
+ * Helper formaté : fourchette de prix.
+ *
+ * - Aucun tarif  : chaîne vide
+ * - 1 tarif      : montant seul (« 25,00 € » ou « Gratuit »)
+ * - Plusieurs    : « De X à Y € », ou « À partir de X € » si au moins un tarif est gratuit
+ *
+ * @param int $post_id ID de l'événement.
+ * @return string
+ */
+function evp_format_event_price_range( $post_id ) {
+	$tiers = evp_get_event_tiers( $post_id );
+	if ( empty( $tiers ) ) {
+		return '';
+	}
+
+	$amounts = array_column( $tiers, 'amount' );
+	$min     = (float) min( $amounts );
+	$max     = (float) max( $amounts );
+
+	if ( 1 === count( $tiers ) || $min === $max ) {
+		return evp_format_amount( $min );
+	}
+
+	if ( 0.0 === $min ) {
+		return sprintf(
+			/* translators: %s: montant maximum formaté */
+			__( 'À partir de gratuit (jusqu\'à %s)', 'events-plugin' ),
+			evp_format_amount( $max )
+		);
+	}
+
+	return sprintf(
+		/* translators: 1: montant min, 2: montant max */
+		__( 'De %1$s à %2$s', 'events-plugin' ),
+		number_format_i18n( $min, 2 ) . ' €',
+		number_format_i18n( $max, 2 ) . ' €'
+	);
 }

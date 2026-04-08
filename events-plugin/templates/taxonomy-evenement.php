@@ -44,7 +44,7 @@ $term = get_queried_object();
 				$post_id  = get_the_ID();
 				$date     = evp_format_event_date( $post_id );
 				$location = get_post_meta( $post_id, '_evp_event_location', true );
-				$price    = evp_format_event_price( $post_id );
+				$price    = evp_format_event_price_range( $post_id );
 				?>
 
 				<article <?php post_class( 'evp-event-card' ); ?>>

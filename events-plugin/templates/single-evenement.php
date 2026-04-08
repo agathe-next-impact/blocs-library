@@ -17,7 +17,7 @@ while ( have_posts() ) :
 	$time     = get_post_meta( $post_id, '_evp_event_time', true );
 	$location = get_post_meta( $post_id, '_evp_event_location', true );
 	$address  = get_post_meta( $post_id, '_evp_event_address', true );
-	$price    = evp_format_event_price( $post_id );
+	$tiers    = evp_get_event_tiers( $post_id );
 	$capacity = get_post_meta( $post_id, '_evp_event_capacity', true );
 	$form     = evp_get_registration_form( $post_id );
 	?>
@@ -104,11 +104,26 @@ while ( have_posts() ) :
 						</p>
 					<?php endif; ?>
 
-					<?php if ( $price ) : ?>
-						<p>
-							<strong><?php esc_html_e( 'Tarif', 'events-plugin' ); ?> :</strong><br />
-							<span class="evp-single__price"><?php echo esc_html( $price ); ?></span>
-						</p>
+					<?php if ( ! empty( $tiers ) ) : ?>
+						<div class="evp-single__tiers">
+							<strong>
+								<?php
+								echo esc_html(
+									1 === count( $tiers )
+										? __( 'Tarif', 'events-plugin' )
+										: __( 'Tarifs', 'events-plugin' )
+								);
+								?> :
+							</strong>
+							<ul>
+								<?php foreach ( $tiers as $tier ) : ?>
+									<li>
+										<span class="evp-single__tier-label"><?php echo esc_html( $tier['label'] ); ?></span>
+										<span class="evp-single__tier-amount"><?php echo esc_html( evp_format_amount( $tier['amount'] ) ); ?></span>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
 					<?php endif; ?>
 
 					<?php if ( $capacity ) : ?>

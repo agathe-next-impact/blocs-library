@@ -145,14 +145,8 @@ function evp_admin_columns_content( $column, $post_id ) {
 			break;
 
 		case 'evp_price':
-			$price = get_post_meta( $post_id, '_evp_event_price', true );
-			if ( '' === $price || null === $price ) {
-				echo '—';
-			} elseif ( '0' === (string) $price || 0 === (int) $price ) {
-				echo esc_html__( 'Gratuit', 'events-plugin' );
-			} else {
-				echo esc_html( number_format_i18n( (float) $price, 2 ) . ' €' );
-			}
+			$label = evp_format_event_price_range( $post_id );
+			echo $label ? esc_html( $label ) : '—';
 			break;
 	}
 }

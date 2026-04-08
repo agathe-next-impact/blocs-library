@@ -107,7 +107,7 @@ while ( $query->have_posts() ) {
 	$date_str = evp_format_event_date( $post_id );
 	$time_str = get_post_meta( $post_id, '_evp_event_time', true );
 	$location = get_post_meta( $post_id, '_evp_event_location', true );
-	$price    = evp_format_event_price( $post_id );
+	$price    = evp_format_event_price_range( $post_id );
 
 	?>
 	<article class="evp-event-card">

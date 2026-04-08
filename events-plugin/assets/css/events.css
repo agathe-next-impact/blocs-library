@@ -145,6 +145,42 @@
 	font-size: 1rem;
 }
 
+.evp-single__tiers {
+	margin: 0 0 1rem;
+}
+
+.evp-single__tiers strong {
+	display: block;
+	margin-bottom: 0.5rem;
+}
+
+.evp-single__tiers ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid #e6e8f0;
+}
+
+.evp-single__tiers li {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.75rem;
+	padding: 0.55rem 0;
+	border-bottom: 1px solid #e6e8f0;
+	font-size: 0.92rem;
+}
+
+.evp-single__tier-label {
+	color: #444;
+}
+
+.evp-single__tier-amount {
+	font-weight: 700;
+	color: #1f3b8b;
+	white-space: nowrap;
+}
+
 /* ----- Section inscription ----- */
 .evp-single__registration {
 	margin-top: 3rem;

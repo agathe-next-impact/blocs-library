@@ -62,3 +62,81 @@
 	margin: 0 0 0.75rem;
 	color: #666;
 }
+
+/* ----- Tarifs (3 niveaux) ----- */
+.evp-tiers {
+	display: grid;
+	gap: 0.75rem;
+	grid-template-columns: 1fr;
+}
+
+.evp-tier {
+	position: relative;
+	display: grid;
+	gap: 0.75rem;
+	grid-template-columns: 1fr 160px;
+	align-items: end;
+	padding: 1rem 1rem 1rem 2.4rem;
+	background: #f7f8fc;
+	border: 1px solid #e2e5f0;
+	border-radius: 8px;
+}
+
+.evp-tier__num {
+	position: absolute;
+	top: 1rem;
+	left: 0.75rem;
+	width: 1.4rem;
+	height: 1.4rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #1f3b8b;
+	color: #fff;
+	border-radius: 50%;
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.evp-tier .evp-field {
+	margin: 0;
+}
+
+.evp-tier .evp-field--amount {
+	width: 160px;
+}
+
+@media ( max-width: 600px ) {
+	.evp-tier {
+		grid-template-columns: 1fr;
+	}
+	.evp-tier .evp-field--amount {
+		width: 100%;
+	}
+}
+
+/* ----- Notice Forminator ----- */
+.evp-forminator-hint {
+	margin: 1.25rem 0;
+	padding: 1rem 1.25rem;
+	background: #fff8e6;
+	border: 1px solid #f0d97a;
+	border-radius: 6px;
+	color: #5a4500;
+}
+
+.evp-forminator-hint p {
+	margin: 0 0 0.5rem;
+}
+
+.evp-forminator-hint ul {
+	margin: 0.5rem 0 0.5rem 1.25rem;
+	padding: 0;
+}
+
+.evp-forminator-hint code {
+	background: #fff2c6;
+	padding: 1px 5px;
+	border-radius: 3px;
+	font-size: 0.85rem;
+}

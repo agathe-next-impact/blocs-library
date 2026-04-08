@@ -108,12 +108,46 @@ Le plugin charge ses propres templates uniquement si le thème n'en fournit pas.
 - `templates/archive-evenement.php` → `archive-evenement.php`
 - `templates/taxonomy-evenement.php` → `taxonomy-evenement_categorie.php` ou `taxonomy-evenement_etiquette.php`
 
+## Tarifs multi-niveaux (jusqu'à 3)
+
+Chaque événement peut définir **jusqu'à 3 tarifs** selon le profil du visiteur
+(ex. *Plein tarif*, *Tarif réduit*, *Étudiant / -18 ans*). Dans la metabox :
+
+- **Tarif 1** : requis si l'événement est payant — libellé libre + montant
+- **Tarifs 2 et 3** : optionnels
+
+Ces tarifs sont **automatiquement affichés** :
+
+- sur les **cartes** du bloc et sur l'archive : fourchette (`25,00 €`, `De 10,00 € à 25,00 €`, ou `À partir de gratuit (jusqu'à X €)`)
+- sur le **single**, dans la sidebar « Informations pratiques » : tableau complet des niveaux avec libellés et montants
+
+### Configuration du formulaire Forminator
+
+Le plugin WP est la **source de vérité** pour les tarifs affichés sur le site.
+Dans Forminator, vous configurez un champ de type tarif *une seule fois*,
+réutilisable pour tous les événements :
+
+1. Dans le formulaire d'inscription, ajoutez un champ **Radio** « Type de tarif »
+   avec une option par niveau — la **valeur** de chaque option doit être le **montant** (ex. `25.00`)
+2. Ajoutez un champ **Calculations** nommé « Montant à payer » qui vaut simplement la valeur du radio
+3. Dans le champ **Stripe**, réglez *Amount type* sur « Variable » et choisissez le champ Calculations
+
+Quand plusieurs tarifs sont définis pour un événement, la metabox affiche
+automatiquement un **rappel de configuration** avec les libellés et montants
+exacts à coller dans Forminator.
+
+**Rétro-compatibilité** : si vous aviez déjà renseigné l'ancien champ « Prix »
+unique, il est automatiquement réutilisé comme Tarif 1 (« Plein tarif »).
+
 ## Helpers PHP exposés
 
 ```php
-evp_format_event_date( $post_id );   // « samedi 5 juillet 2025 » ou « Du … au … »
-evp_format_event_price( $post_id );  // « 25,00 € » ou « Gratuit »
-evp_get_registration_form( $post_id ); // HTML du formulaire d'inscription
+evp_format_event_date( $post_id );         // « samedi 5 juillet 2025 » ou « Du … au … »
+evp_get_event_tiers( $post_id );           // array<['label','amount']> des tarifs définis
+evp_format_amount( $amount );              // « 25,00 € » ou « Gratuit »
+evp_format_event_price( $post_id );        // Montant minimum formaté (ou « Gratuit »)
+evp_format_event_price_range( $post_id );  // Fourchette : « De X à Y € » / « 25,00 € » / « Gratuit »
+evp_get_registration_form( $post_id );     // HTML du formulaire d'inscription
 ```
 
 ## Structure
