@@ -20,8 +20,10 @@ $show_excerpt = ! empty( $attributes['showExcerpt'] );
 $show_date    = ! empty( $attributes['showDate'] );
 $show_loc     = ! empty( $attributes['showLocation'] );
 $show_price   = ! empty( $attributes['showPrice'] );
+$show_terms   = ! empty( $attributes['showTerms'] );
 $show_button  = ! empty( $attributes['showButton'] );
 $button_label = $attributes['buttonLabel'] ?? __( 'Voir l\'événement', 'events-plugin' );
+$tag          = $attributes['tag'] ?? '';
 
 $today = current_time( 'Y-m-d' );
 
@@ -58,14 +60,26 @@ $query_args = [
 	'meta_query'     => $meta_query,
 ];
 
+$tax_query = [];
 if ( ! empty( $category ) ) {
-	$query_args['tax_query'] = [
-		[
-			'taxonomy' => 'evenement_categorie',
-			'field'    => 'term_id',
-			'terms'    => (int) $category,
-		],
+	$tax_query[] = [
+		'taxonomy' => 'evenement_categorie',
+		'field'    => 'term_id',
+		'terms'    => (int) $category,
 	];
+}
+if ( ! empty( $tag ) ) {
+	$tax_query[] = [
+		'taxonomy' => 'evenement_etiquette',
+		'field'    => 'term_id',
+		'terms'    => (int) $tag,
+	];
+}
+if ( ! empty( $tax_query ) ) {
+	if ( count( $tax_query ) > 1 ) {
+		$tax_query['relation'] = 'AND';
+	}
+	$query_args['tax_query'] = $tax_query;
 }
 
 $query = new WP_Query( $query_args );
@@ -104,6 +118,39 @@ while ( $query->have_posts() ) {
 		<?php endif; ?>
 
 		<div class="evp-event-card__body">
+			<?php
+			if ( $show_terms ) {
+				$card_cats = get_the_terms( $post_id, 'evenement_categorie' );
+				$card_tags = get_the_terms( $post_id, 'evenement_etiquette' );
+				if ( ( $card_cats && ! is_wp_error( $card_cats ) ) || ( $card_tags && ! is_wp_error( $card_tags ) ) ) :
+					?>
+					<ul class="evp-event-card__terms">
+						<?php
+						if ( $card_cats && ! is_wp_error( $card_cats ) ) {
+							foreach ( $card_cats as $term ) {
+								printf(
+									'<li class="evp-term evp-term--cat"><a href="%1$s">%2$s</a></li>',
+									esc_url( get_term_link( $term ) ),
+									esc_html( $term->name )
+								);
+							}
+						}
+						if ( $card_tags && ! is_wp_error( $card_tags ) ) {
+							foreach ( $card_tags as $term ) {
+								printf(
+									'<li class="evp-term evp-term--tag"><a href="%1$s">#%2$s</a></li>',
+									esc_url( get_term_link( $term ) ),
+									esc_html( $term->name )
+								);
+							}
+						}
+						?>
+					</ul>
+					<?php
+				endif;
+			}
+			?>
+
 			<?php if ( $show_date && $date_str ) : ?>
 				<p class="evp-event-card__date">
 					<span class="dashicons dashicons-calendar-alt" aria-hidden="true"></span>

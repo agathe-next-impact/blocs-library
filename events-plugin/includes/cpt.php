@@ -46,22 +46,59 @@ function evp_register_cpt() {
 
 	register_post_type( 'evenement', $args );
 
-	// Taxonomie « Catégorie d'événement ».
+	// Taxonomie hiérarchique « Catégorie d'événement ».
 	register_taxonomy(
 		'evenement_categorie',
 		'evenement',
 		[
 			'labels'            => [
-				'name'          => __( 'Catégories d\'événements', 'events-plugin' ),
-				'singular_name' => __( 'Catégorie d\'événement', 'events-plugin' ),
-				'menu_name'     => __( 'Catégories', 'events-plugin' ),
+				'name'              => __( 'Catégories d\'événements', 'events-plugin' ),
+				'singular_name'     => __( 'Catégorie d\'événement', 'events-plugin' ),
+				'menu_name'         => __( 'Catégories', 'events-plugin' ),
+				'all_items'         => __( 'Toutes les catégories', 'events-plugin' ),
+				'parent_item'       => __( 'Catégorie parente', 'events-plugin' ),
+				'parent_item_colon' => __( 'Catégorie parente :', 'events-plugin' ),
+				'edit_item'         => __( 'Modifier la catégorie', 'events-plugin' ),
+				'update_item'       => __( 'Mettre à jour la catégorie', 'events-plugin' ),
+				'add_new_item'      => __( 'Ajouter une catégorie', 'events-plugin' ),
+				'new_item_name'     => __( 'Nouveau nom de catégorie', 'events-plugin' ),
+				'search_items'      => __( 'Rechercher une catégorie', 'events-plugin' ),
 			],
 			'hierarchical'      => true,
 			'show_ui'           => true,
 			'show_admin_column' => true,
 			'show_in_rest'      => true,
 			'query_var'         => true,
-			'rewrite'           => [ 'slug' => 'categorie-evenement' ],
+			'rewrite'           => [ 'slug' => 'categorie-evenement', 'with_front' => false ],
+		]
+	);
+
+	// Taxonomie non-hiérarchique « Étiquette d'événement » (tags).
+	register_taxonomy(
+		'evenement_etiquette',
+		'evenement',
+		[
+			'labels'            => [
+				'name'                       => __( 'Étiquettes d\'événements', 'events-plugin' ),
+				'singular_name'              => __( 'Étiquette d\'événement', 'events-plugin' ),
+				'menu_name'                  => __( 'Étiquettes', 'events-plugin' ),
+				'all_items'                  => __( 'Toutes les étiquettes', 'events-plugin' ),
+				'edit_item'                  => __( 'Modifier l\'étiquette', 'events-plugin' ),
+				'update_item'                => __( 'Mettre à jour l\'étiquette', 'events-plugin' ),
+				'add_new_item'               => __( 'Ajouter une étiquette', 'events-plugin' ),
+				'new_item_name'              => __( 'Nouveau nom d\'étiquette', 'events-plugin' ),
+				'search_items'               => __( 'Rechercher une étiquette', 'events-plugin' ),
+				'popular_items'              => __( 'Étiquettes populaires', 'events-plugin' ),
+				'separate_items_with_commas' => __( 'Séparer les étiquettes par des virgules', 'events-plugin' ),
+				'add_or_remove_items'        => __( 'Ajouter ou supprimer des étiquettes', 'events-plugin' ),
+				'choose_from_most_used'      => __( 'Choisir parmi les plus utilisées', 'events-plugin' ),
+			],
+			'hierarchical'      => false,
+			'show_ui'           => true,
+			'show_admin_column' => true,
+			'show_in_rest'      => true,
+			'query_var'         => true,
+			'rewrite'           => [ 'slug' => 'etiquette-evenement', 'with_front' => false ],
 		]
 	);
 }

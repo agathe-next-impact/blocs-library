@@ -42,6 +42,10 @@
 			"type": "string",
 			"default": ""
 		},
+		"tag": {
+			"type": "string",
+			"default": ""
+		},
 		"showImage": {
 			"type": "boolean",
 			"default": true
@@ -59,6 +63,10 @@
 			"default": true
 		},
 		"showPrice": {
+			"type": "boolean",
+			"default": true
+		},
+		"showTerms": {
 			"type": "boolean",
 			"default": true
 		},

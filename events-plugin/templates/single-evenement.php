@@ -47,6 +47,19 @@ while ( have_posts() ) :
 					</p>
 				<?php endif; ?>
 
+				<?php
+				$etiquettes = get_the_terms( $post_id, 'evenement_etiquette' );
+				if ( $etiquettes && ! is_wp_error( $etiquettes ) ) :
+					?>
+					<ul class="evp-single__tags">
+						<?php foreach ( $etiquettes as $et ) : ?>
+							<li>
+								<a href="<?php echo esc_url( get_term_link( $et ) ); ?>">#<?php echo esc_html( $et->name ); ?></a>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+
 				<h1 class="evp-single__title"><?php the_title(); ?></h1>
 
 				<?php if ( $date ) : ?>

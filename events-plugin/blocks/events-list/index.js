@@ -29,11 +29,13 @@
 				timeFilter,
 				order,
 				category,
+				tag,
 				showImage,
 				showExcerpt,
 				showDate,
 				showLocation,
 				showPrice,
+				showTerms,
 				showButton,
 				buttonLabel,
 			} = attributes;
@@ -41,8 +43,9 @@
 			const [ events, setEvents ] = useState( null );
 			const [ loading, setLoading ] = useState( true );
 			const [ categories, setCategories ] = useState( [] );
+			const [ tags, setTags ] = useState( [] );
 
-			// Charger la liste des catégories.
+			// Charger la liste des catégories et des étiquettes.
 			useEffect( function () {
 				apiFetch( {
 					path: addQueryArgs( '/wp/v2/evenement_categorie', { per_page: 100 } ),
@@ -52,6 +55,16 @@
 					} )
 					.catch( function () {
 						setCategories( [] );
+					} );
+
+				apiFetch( {
+					path: addQueryArgs( '/wp/v2/evenement_etiquette', { per_page: 100 } ),
+				} )
+					.then( function ( t ) {
+						setTags( t || [] );
+					} )
+					.catch( function () {
+						setTags( [] );
 					} );
 			}, [] );
 
@@ -68,6 +81,9 @@
 				if ( category ) {
 					args.evenement_categorie = category;
 				}
+				if ( tag ) {
+					args.evenement_etiquette = tag;
+				}
 				apiFetch( {
 					path: addQueryArgs( '/wp/v2/evenement', args ),
 				} )
@@ -79,7 +95,7 @@
 						setEvents( [] );
 						setLoading( false );
 					} );
-			}, [ number, order, category ] );
+			}, [ number, order, category, tag ] );
 
 			const blockProps = useBlockProps( {
 				className:
@@ -162,6 +178,18 @@
 						onChange: function ( v ) {
 							setAttributes( { category: v } );
 						},
+					} ),
+					el( SelectControl, {
+						label: __( 'Étiquette', 'events-plugin' ),
+						value: tag,
+						options: [ { label: __( 'Toutes', 'events-plugin' ), value: '' } ].concat(
+							tags.map( function ( t ) {
+								return { label: t.name, value: String( t.id ) };
+							} )
+						),
+						onChange: function ( v ) {
+							setAttributes( { tag: v } );
+						},
 					} )
 				),
 				el(
@@ -200,6 +228,13 @@
 						checked: showExcerpt,
 						onChange: function ( v ) {
 							setAttributes( { showExcerpt: v } );
+						},
+					} ),
+					el( ToggleControl, {
+						label: __( 'Afficher les catégories et étiquettes', 'events-plugin' ),
+						checked: showTerms,
+						onChange: function ( v ) {
+							setAttributes( { showTerms: v } );
 						},
 					} ),
 					el( ToggleControl, {

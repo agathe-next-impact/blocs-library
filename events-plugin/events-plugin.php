@@ -69,7 +69,11 @@ add_action( 'init', 'evp_register_blocks' );
  * Feuille de style front (single + archives).
  */
 function evp_enqueue_front_assets() {
-	if ( is_singular( 'evenement' ) || is_post_type_archive( 'evenement' ) ) {
+	if (
+		is_singular( 'evenement' ) ||
+		is_post_type_archive( 'evenement' ) ||
+		is_tax( [ 'evenement_categorie', 'evenement_etiquette' ] )
+	) {
 		wp_enqueue_style(
 			'evp-front',
 			EVP_PLUGIN_URL . 'assets/css/events.css',

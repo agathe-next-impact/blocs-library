@@ -45,6 +45,31 @@ function evp_load_archive_template( $template ) {
 add_filter( 'archive_template', 'evp_load_archive_template' );
 
 /**
+ * Charge un template de taxonomie si le thème n'en fournit pas.
+ *
+ * @param string $template Template courant.
+ * @return string
+ */
+function evp_load_taxonomy_template( $template ) {
+	if ( is_tax( [ 'evenement_categorie', 'evenement_etiquette' ] ) ) {
+		$term = get_queried_object();
+		$candidates = [];
+		if ( $term && ! empty( $term->taxonomy ) && ! empty( $term->slug ) ) {
+			$candidates[] = 'taxonomy-' . $term->taxonomy . '-' . $term->slug . '.php';
+			$candidates[] = 'taxonomy-' . $term->taxonomy . '.php';
+		}
+		$candidates[] = 'taxonomy-evenement.php';
+
+		$theme_file = locate_template( $candidates );
+		if ( ! $theme_file ) {
+			return EVP_PLUGIN_DIR . 'templates/taxonomy-evenement.php';
+		}
+	}
+	return $template;
+}
+add_filter( 'taxonomy_template', 'evp_load_taxonomy_template' );
+
+/**
  * Helper formaté : renvoie la date d'un événement (avec fin éventuelle).
  *
  * @param int $post_id ID de l'événement.

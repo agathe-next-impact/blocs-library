@@ -2,9 +2,10 @@
 
 Plugin WordPress monolithique qui ajoute :
 
-- un **Custom Post Type** « Événement » géré depuis l'admin (titre, contenu, image, catégories, date, lieu, prix, capacité…)
-- un **bloc Gutenberg natif** « Liste d'événements » qui affiche les événements en **grille ou liste** avec filtres
-- un **template `single`** automatique pour la page de chaque événement
+- un **Custom Post Type** « Événement » géré depuis l'admin (titre, contenu, image, date, lieu, prix, capacité…)
+- **deux taxonomies** : `Catégories d'événements` (hiérarchique) et `Étiquettes d'événements` (non-hiérarchique, type tags)
+- un **bloc Gutenberg natif** « Liste d'événements » qui affiche les événements en **grille ou liste**, avec filtres par période / catégorie / étiquette
+- des **templates** automatiques : `single`, `archive` et `taxonomy` (catégories & étiquettes)
 - un **formulaire d'inscription** branché sur un plugin de formulaire **gratuit** qui gère les **paiements en ligne**
 
 Compatible WordPress 6.4+ / PHP 8.0+. Pas de build step.
@@ -48,7 +49,8 @@ Options dans la sidebar :
 | Filtre & tri     | Période           | À venir / Passés / Tous                              |
 | Filtre & tri     | Ordre             | Date croissante / décroissante                       |
 | Filtre & tri     | Catégorie         | Filtre par catégorie d'événement                     |
-| Contenu          | Image / date / lieu / prix / extrait / bouton | Toggles individuels |
+| Filtre & tri     | Étiquette         | Filtre par étiquette d'événement                     |
+| Contenu          | Image / date / lieu / prix / extrait / catégories / bouton | Toggles individuels |
 | Contenu          | Libellé du bouton | Texte du bouton CTA                                  |
 
 Le rendu est **server-side** (`render.php`) — aucun JS côté front, optimal pour la perf et le SEO.
@@ -82,12 +84,29 @@ Aucun upgrade payant n'est nécessaire pour encaisser un paiement par carte.
 - **WPForms Lite** (gratuit, paiement uniquement en version Pro)
 - **Shortcode personnalisé** : permet de coller n'importe quel shortcode (Tickera, Event Tickets, etc.)
 
+## Taxonomies
+
+Deux taxonomies sont fournies :
+
+| Taxonomie              | Slug                  | Type              | URL publique                          |
+|------------------------|-----------------------|-------------------|----------------------------------------|
+| Catégories d'événements | `evenement_categorie` | Hiérarchique      | `/categorie-evenement/nom-categorie/`  |
+| Étiquettes d'événements | `evenement_etiquette` | Non-hiérarchique  | `/etiquette-evenement/nom-etiquette/`  |
+
+Les deux sont exposées dans l'**éditeur Gutenberg** (sidebar) et dans la **REST API** (`/wp/v2/evenement_categorie`, `/wp/v2/evenement_etiquette`).
+
+Les termes sont affichés automatiquement :
+- sur les **cartes du bloc** (toggle « Afficher les catégories et étiquettes »)
+- sur la **page single** (catégories sous forme de breadcrumb, étiquettes sous forme de chips)
+- sur les **archives de taxonomie** via un template dédié (`taxonomy-evenement.php`)
+
 ## Surcharger les templates dans le thème
 
 Le plugin charge ses propres templates uniquement si le thème n'en fournit pas. Pour personnaliser :
 
-- Copier `templates/single-evenement.php` à la racine du thème → `single-evenement.php`
-- Idem pour `templates/archive-evenement.php` → `archive-evenement.php`
+- `templates/single-evenement.php` → `single-evenement.php` à la racine du thème
+- `templates/archive-evenement.php` → `archive-evenement.php`
+- `templates/taxonomy-evenement.php` → `taxonomy-evenement_categorie.php` ou `taxonomy-evenement_etiquette.php`
 
 ## Helpers PHP exposés
 
@@ -117,7 +136,8 @@ events-plugin/
 │       └── editor.css
 ├── templates/
 │   ├── single-evenement.php
-│   └── archive-evenement.php
+│   ├── archive-evenement.php
+│   └── taxonomy-evenement.php  # Catégories + étiquettes
 └── assets/
     └── css/
         ├── events.css          # Front (single + archive)

@@ -88,6 +88,50 @@
 	padding: 1.25rem 1.4rem 1.5rem;
 }
 
+/* ----- Termes (catégories + étiquettes) ----- */
+.evp-event-card__terms {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 0 0 0.75rem;
+	padding: 0;
+	list-style: none;
+}
+
+.evp-term {
+	font-size: 0.75rem;
+	line-height: 1;
+}
+
+.evp-term a {
+	display: inline-block;
+	padding: 0.3rem 0.65rem;
+	border-radius: 999px;
+	text-decoration: none;
+	font-weight: 600;
+	transition: background 150ms ease, color 150ms ease;
+}
+
+.evp-term--cat a {
+	background: #e8eeff;
+	color: #1f3b8b;
+}
+
+.evp-term--cat a:hover {
+	background: #1f3b8b;
+	color: #fff;
+}
+
+.evp-term--tag a {
+	background: #f3f3f3;
+	color: #555;
+}
+
+.evp-term--tag a:hover {
+	background: #555;
+	color: #fff;
+}
+
 .evp-event-card__date,
 .evp-event-card__location {
 	display: flex;
