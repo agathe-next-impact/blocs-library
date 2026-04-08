@@ -1,0 +1,181 @@
+/**
+ * Styles front pour le single & l'archive événements.
+ */
+
+.evp-single,
+.evp-archive {
+	max-width: 1100px;
+	margin: 2rem auto;
+	padding: 0 1.25rem;
+}
+
+/* ----- Header single ----- */
+.evp-single__cover img {
+	display: block;
+	width: 100%;
+	max-height: 460px;
+	object-fit: cover;
+	border-radius: 14px;
+}
+
+.evp-single__heading {
+	margin: 1.75rem 0 2rem;
+}
+
+.evp-single__categories {
+	margin: 0 0 0.5rem;
+	font-size: 0.875rem;
+	color: #666;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.evp-single__categories a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.evp-single__categories a:hover {
+	text-decoration: underline;
+}
+
+.evp-single__title {
+	margin: 0 0 0.75rem;
+	font-size: clamp( 1.75rem, 4vw, 2.5rem );
+	line-height: 1.15;
+}
+
+.evp-single__date {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	color: #444;
+	font-size: 1rem;
+}
+
+.evp-single__date .dashicons {
+	color: #888;
+}
+
+/* ----- Layout single ----- */
+.evp-single__layout {
+	display: grid;
+	gap: 2.5rem;
+	grid-template-columns: 1fr;
+}
+
+@media ( min-width: 900px ) {
+	.evp-single__layout {
+		grid-template-columns: 2fr 1fr;
+	}
+}
+
+.evp-single__content {
+	font-size: 1.05rem;
+	line-height: 1.7;
+	color: #1e1e1e;
+}
+
+.evp-single__content > * + * {
+	margin-top: 1.25rem;
+}
+
+/* ----- Sidebar infos pratiques ----- */
+.evp-single__sidebar {
+	align-self: start;
+}
+
+.evp-single__infos {
+	background: #f7f8fc;
+	border: 1px solid #e8eaf2;
+	border-radius: 12px;
+	padding: 1.5rem 1.6rem;
+}
+
+.evp-single__infos h2 {
+	margin: 0 0 1rem;
+	font-size: 1.15rem;
+}
+
+.evp-single__infos p {
+	margin: 0 0 1rem;
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+
+.evp-single__infos p:last-child {
+	margin-bottom: 0;
+}
+
+.evp-single__price {
+	display: inline-block;
+	margin-top: 0.25rem;
+	padding: 0.3rem 0.8rem;
+	background: #1f3b8b;
+	color: #fff;
+	border-radius: 999px;
+	font-weight: 700;
+	font-size: 1rem;
+}
+
+/* ----- Section inscription ----- */
+.evp-single__registration {
+	margin-top: 3rem;
+	padding-top: 2.5rem;
+	border-top: 1px solid #e6e6e6;
+}
+
+.evp-single__registration h2 {
+	margin: 0 0 1.5rem;
+	font-size: 1.5rem;
+}
+
+.evp-single__form {
+	background: #fff;
+	border: 1px solid #e6e6e6;
+	border-radius: 12px;
+	padding: 1.75rem;
+	box-shadow: 0 1px 3px rgba( 0, 0, 0, 0.04 );
+}
+
+/* ----- Notice form helper (admin only) ----- */
+.evp-form-notice {
+	padding: 1rem 1.25rem;
+	background: #fff8e6;
+	border: 1px solid #f0d97a;
+	border-radius: 8px;
+	color: #5a4500;
+}
+
+.evp-form-notice p {
+	margin: 0 0 0.5rem;
+}
+
+.evp-form-notice p:last-child {
+	margin: 0;
+}
+
+/* ----- Archive ----- */
+.evp-archive__header {
+	margin-bottom: 2rem;
+	text-align: center;
+}
+
+.evp-archive__title {
+	margin: 0;
+	font-size: clamp( 1.75rem, 4vw, 2.5rem );
+}
+
+.evp-archive__pagination {
+	margin-top: 2.5rem;
+	text-align: center;
+}
+
+.evp-archive__empty {
+	padding: 3rem;
+	text-align: center;
+	color: #777;
+	background: #fafafa;
+	border-radius: 12px;
+}

@@ -1,0 +1,33 @@
+/**
+ * Styles spécifiques à l'éditeur Gutenberg pour la liste d'événements.
+ */
+
+.evp-events-preview {
+	display: grid;
+	gap: 1.25rem;
+	grid-template-columns: 1fr;
+}
+
+.wp-block .evp-events--cols-2 .evp-events-preview {
+	grid-template-columns: repeat( 2, 1fr );
+}
+
+.wp-block .evp-events--cols-3 .evp-events-preview {
+	grid-template-columns: repeat( 3, 1fr );
+}
+
+.wp-block .evp-events--cols-4 .evp-events-preview {
+	grid-template-columns: repeat( 4, 1fr );
+}
+
+.wp-block .evp-events--list .evp-events-preview {
+	grid-template-columns: 1fr;
+}
+
+.wp-block .evp-event-card {
+	pointer-events: none;
+}
+
+.wp-block .evp-event-card__media img {
+	height: 160px;
+}

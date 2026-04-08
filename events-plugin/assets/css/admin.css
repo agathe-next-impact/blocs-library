@@ -1,0 +1,64 @@
+/**
+ * Styles de la metabox d'administration des événements.
+ */
+
+.evp-metabox h3 {
+	margin: 1.25rem 0 0.6rem;
+	padding-bottom: 0.4rem;
+	border-bottom: 1px solid #e0e0e0;
+	font-size: 0.95rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #444;
+}
+
+.evp-metabox h3:first-child {
+	margin-top: 0;
+}
+
+.evp-metabox .evp-row {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: 1fr;
+}
+
+@media ( min-width: 782px ) {
+	.evp-metabox .evp-row {
+		grid-template-columns: repeat( 3, 1fr );
+	}
+}
+
+.evp-metabox .evp-field {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.evp-metabox .evp-field--wide {
+	grid-column: 1 / -1;
+}
+
+.evp-metabox label {
+	margin-bottom: 0.3rem;
+	font-size: 0.875rem;
+}
+
+.evp-metabox input[type="text"],
+.evp-metabox input[type="number"],
+.evp-metabox input[type="date"],
+.evp-metabox select {
+	width: 100%;
+	padding: 0.45rem 0.55rem;
+}
+
+.evp-metabox small {
+	display: block;
+	margin-top: 0.3rem;
+	color: #777;
+	font-size: 0.8rem;
+}
+
+.evp-metabox .description {
+	margin: 0 0 0.75rem;
+	color: #666;
+}

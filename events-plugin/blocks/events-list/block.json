@@ -1,0 +1,78 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "studio/events-list",
+	"version": "1.0.0",
+	"title": "Liste d'événements",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Affiche les événements (CPT) sous forme de grille ou de liste, avec filtre temporel et tri.",
+	"keywords": [ "événement", "evenement", "agenda", "calendrier", "events" ],
+	"supports": {
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"spacing": {
+			"padding": true,
+			"margin": true
+		},
+		"html": false
+	},
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"default": "grid"
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"number": {
+			"type": "number",
+			"default": 6
+		},
+		"timeFilter": {
+			"type": "string",
+			"default": "upcoming"
+		},
+		"order": {
+			"type": "string",
+			"default": "ASC"
+		},
+		"category": {
+			"type": "string",
+			"default": ""
+		},
+		"showImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDate": {
+			"type": "boolean",
+			"default": true
+		},
+		"showLocation": {
+			"type": "boolean",
+			"default": true
+		},
+		"showPrice": {
+			"type": "boolean",
+			"default": true
+		},
+		"showButton": {
+			"type": "boolean",
+			"default": true
+		},
+		"buttonLabel": {
+			"type": "string",
+			"default": "Voir l'événement"
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"editorStyle": "file:./editor.css",
+	"render": "file:./render.php"
+}
